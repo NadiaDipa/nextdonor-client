@@ -1,4 +1,7 @@
+
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --background: #F7F8F4;
