@@ -89,8 +89,8 @@ export default function Navbar() {
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
-  const joinButtonClass = `group h-10 rounded-full border border-[#BF092F] px-4 text-sm font-semibold text-[#F7F8F4] transition-all duration-300 hover:border-[#BF092F] hover:bg-[#BF092F] active:border-[#BF092F] active:bg-[#BF092F] focus-visible:border-[#BF092F] focus-visible:bg-[#BF092F] sm:h-11 sm:px-6 ${
-    isRegisterPage ? "bg-[#BF092F]" : "bg-[#132440]"
+  const joinButtonClass = `group h-10 rounded-full border border-[#BF092F] px-4 text-sm font-semibold text-[#F7F8F4] transition-all duration-300 hover:border-[#BF092F] hover:bg-[#BF092F] active:border-[#BF092F] active:bg-[#BF092F] focus-visible:border-[#BF092F] focus-visible:bg-[#BF092F] dark:hover:border-[#B94755] dark:hover:bg-[#B94755] dark:active:border-[#B94755] dark:active:bg-[#B94755] dark:focus-visible:border-[#B94755] dark:focus-visible:bg-[#B94755] sm:h-11 sm:px-6 ${
+    isRegisterPage ? "bg-[#BF092F] dark:bg-[#B94755]" : "bg-[#132440]"
   }`;
 
   const handleLogout = () => {
@@ -113,7 +113,7 @@ export default function Navbar() {
           href="/"
           className="group flex shrink-0 items-center text-2xl font-extrabold tracking-tight text-foreground"
         >
-          <span className="transition-colors duration-200 group-hover:text-[#BF092F] group-active:text-[#BF092F]">
+          <span className="transition-colors duration-200 group-hover:text-[#BF092F] group-active:text-[#BF092F] dark:group-hover:text-[#B94755] dark:group-active:text-[#B94755]">
             NextD
           </span>
 
@@ -126,7 +126,7 @@ export default function Navbar() {
             <path d="M12 2.5C12 2.5 4.5 11.1 4.5 16.1C4.5 20.2 7.9 23 12 23C16.1 23 19.5 20.2 19.5 16.1C19.5 11.1 12 2.5 12 2.5Z" />
           </svg>
 
-          <span className="transition-colors duration-200 group-hover:text-[#BF092F] group-active:text-[#BF092F]">
+          <span className="transition-colors duration-200 group-hover:text-[#BF092F] group-active:text-[#BF092F] dark:group-hover:text-[#B94755] dark:group-active:text-[#B94755]">
             nor
           </span>
         </Link>
@@ -143,14 +143,14 @@ export default function Navbar() {
                 aria-current={isActive ? "page" : undefined}
                 className={`group relative whitespace-nowrap py-2 text-xs font-medium transition-colors duration-200 sm:text-sm ${
                   isActive
-                    ? "text-[#BF092F]"
-                    : "text-foreground hover:text-[#BF092F]"
+                    ? "text-[#BF092F] dark:text-[#B94755]"
+                    : "text-foreground hover:text-[#BF092F] dark:hover:text-[#B94755]"
                 }`}
               >
                 {link.name}
 
                 <span
-                  className={`absolute -bottom-1 left-0 h-[2px] rounded-full bg-[#BF092F] transition-all duration-300 ${
+                  className={`absolute -bottom-1 left-0 h-[2px] rounded-full bg-[#BF092F] transition-all duration-300 dark:bg-[#B94755] ${
                     isActive ? "w-full" : "w-0 group-hover:w-full"
                   }`}
                 />
@@ -166,7 +166,7 @@ export default function Navbar() {
             size="icon"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="h-9 w-9 rounded-full text-foreground transition-colors hover:bg-[#BF092F]/10 hover:text-[#BF092F] lg:h-10 lg:w-10"
+            className="h-9 w-9 rounded-full text-foreground transition-colors hover:bg-[#BF092F]/10 hover:text-[#BF092F] dark:hover:bg-[#B94755]/10 dark:hover:text-[#B94755] lg:h-10 lg:w-10"
           >
             {isDark ? (
               <Sun className="h-5 w-5" />
@@ -219,7 +219,7 @@ export default function Navbar() {
             size="icon"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="h-10 w-10 rounded-full text-foreground hover:bg-[#BF092F]/10 hover:text-[#BF092F]"
+            className="h-10 w-10 rounded-full text-foreground hover:bg-[#BF092F]/10 hover:text-[#BF092F] dark:hover:bg-[#B94755]/10 dark:hover:text-[#B94755]"
           >
             {isDark ? (
               <Sun className="h-5 w-5" />
@@ -235,7 +235,7 @@ export default function Navbar() {
                   variant="ghost"
                   size="icon"
                   aria-label="Open navigation menu"
-                  className="h-10 w-10 rounded-full text-foreground hover:bg-[#BF092F]/10 hover:text-[#BF092F]"
+                  className="h-10 w-10 rounded-full text-foreground hover:bg-[#BF092F]/10 hover:text-[#BF092F] dark:hover:bg-[#B94755]/10 dark:hover:text-[#B94755]"
                 >
                   <Menu className="h-6 w-6" />
                 </Button>
@@ -253,7 +253,7 @@ export default function Navbar() {
                   onClick={() => setMobileMenuOpen(false)}
                   className="group flex items-center text-2xl font-extrabold tracking-tight text-foreground"
                 >
-                  <span className="transition-colors duration-200 group-hover:text-[#BF092F] group-active:text-[#BF092F]">
+                  <span className="transition-colors duration-200 group-hover:text-[#BF092F] group-active:text-[#BF092F] dark:group-hover:text-[#B94755] dark:group-active:text-[#B94755]">
                     NextD
                   </span>
 
@@ -266,7 +266,7 @@ export default function Navbar() {
                     <path d="M12 2.5C12 2.5 4.5 11.1 4.5 16.1C4.5 20.2 7.9 23 12 23C16.1 23 19.5 20.2 19.5 16.1C19.5 11.1 12 2.5 12 2.5Z" />
                   </svg>
 
-                  <span className="transition-colors duration-200 group-hover:text-[#BF092F] group-active:text-[#BF092F]">
+                  <span className="transition-colors duration-200 group-hover:text-[#BF092F] group-active:text-[#BF092F] dark:group-hover:text-[#B94755] dark:group-active:text-[#B94755]">
                     nor
                   </span>
                 </Link>
@@ -284,8 +284,8 @@ export default function Navbar() {
                         aria-current={isActive ? "page" : undefined}
                         className={`group relative w-fit pb-2 text-base font-medium transition-colors duration-200 ${
                           isActive
-                            ? "text-[#BF092F]"
-                            : "text-foreground hover:text-[#BF092F]"
+                            ? "text-[#BF092F] dark:text-[#B94755]"
+                            : "text-foreground hover:text-[#BF092F] dark:hover:text-[#B94755]"
                         }`}
                       >
                         {link.name}
@@ -293,8 +293,8 @@ export default function Navbar() {
                         <span
                           className={`absolute bottom-0 left-0 h-[2px] rounded-full transition-all duration-300 ${
                             isActive
-                              ? "w-full bg-[#BF092F]"
-                              : "w-0 bg-[#BF092F] group-hover:w-full"
+                              ? "w-full bg-[#BF092F] dark:bg-[#B94755]"
+                              : "w-0 bg-[#BF092F] group-hover:w-full dark:bg-[#B94755]"
                           }`}
                         />
                       </Link>
@@ -308,7 +308,7 @@ export default function Navbar() {
                       <Link
                         href="/dashboard"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="font-medium text-foreground transition-colors hover:text-[#BF092F]"
+                        className="font-medium text-foreground transition-colors hover:text-[#BF092F] dark:hover:text-[#B94755]"
                       >
                         Dashboard
                       </Link>
@@ -318,7 +318,7 @@ export default function Navbar() {
                           setMobileMenuOpen(false);
                           handleLogout();
                         }}
-                        className="text-left font-medium text-foreground transition-colors hover:text-[#BF092F]"
+                        className="text-left font-medium text-foreground transition-colors hover:text-[#BF092F] dark:hover:text-[#B94755]"
                       >
                         Logout
                       </button>
