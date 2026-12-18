@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -35,6 +34,36 @@ const afterLoginLinks = [
   { name: "Contact", href: "/contact" },
 ];
 
+const logoTextClass =
+  "transition-colors duration-200 group-hover:text-[#BF092F] group-active:text-[#BF092F] dark:group-hover:text-[#B94755] dark:group-active:text-[#B94755]";
+
+/* Shared logo for desktop header and mobile menu.
+   The SVG viewBox is cropped to the drop itself, so there is no hidden
+   empty space around it, and the drop sits on the text baseline. */
+function NavLogo({ onClick }: { onClick?: () => void }) {
+  return (
+    <Link
+      href="/"
+      onClick={onClick}
+      aria-label="NextDonor home"
+      className="group flex shrink-0 items-baseline text-2xl font-extrabold tracking-tight text-foreground"
+    >
+      <span className={logoTextClass}>NextD</span>
+
+      <svg
+        viewBox="4.5 2.5 15 20.5"
+        fill="#BF092F"
+        className="mx-[0.04em] h-[0.68em] w-[0.5em] translate-y-[0.03em] transition-transform duration-300 group-hover:-translate-y-0.5"
+        aria-label="Blood drop"
+      >
+        <path d="M12 2.5C12 2.5 4.5 11.1 4.5 16.1C4.5 20.2 7.9 23 12 23C16.1 23 19.5 20.2 19.5 16.1C19.5 11.1 12 2.5 12 2.5Z" />
+      </svg>
+
+      <span className={logoTextClass}>nor</span>
+    </Link>
+  );
+}
+
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
@@ -47,6 +76,7 @@ export default function Navbar() {
   const navLinks = isLoggedIn ? afterLoginLinks : beforeLoginLinks;
 
   const isRegisterPage = pathname === "/register";
+  const isLoginPage = pathname === "/login";
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
@@ -93,6 +123,12 @@ export default function Navbar() {
     isRegisterPage ? "bg-[#BF092F] dark:bg-[#B94755]" : "bg-[#132440]"
   }`;
 
+  const loginButtonClass = `h-10 rounded-full border px-4 text-sm font-semibold transition-all duration-300 sm:h-11 sm:px-5 ${
+    isLoginPage
+      ? "border-[#BF092F] bg-[#BF092F]/10 text-[#BF092F] dark:border-[#B94755] dark:bg-[#B94755]/10 dark:text-[#B94755]"
+      : "border-[#16476A]/30 bg-transparent text-foreground hover:border-[#BF092F] hover:bg-[#BF092F] hover:text-white dark:border-white/25 dark:hover:border-[#B94755] dark:hover:bg-[#B94755] dark:hover:text-white"
+  }`;
+
   const handleLogout = () => {
     router.push("/login");
   };
@@ -109,27 +145,7 @@ export default function Navbar() {
         }`}
       >
         {/* Logo */}
-        <Link
-          href="/"
-          className="group flex shrink-0 items-center text-2xl font-extrabold tracking-tight text-foreground"
-        >
-          <span className="transition-colors duration-200 group-hover:text-[#BF092F] group-active:text-[#BF092F] dark:group-hover:text-[#B94755] dark:group-active:text-[#B94755]">
-            NextD
-          </span>
-
-          <svg
-            viewBox="0 0 24 24"
-            fill="#BF092F"
-            className="h-[1em] w-[0.88em] translate-y-[0.08em] transition-transform duration-300 group-hover:-translate-y-0.5"
-            aria-label="Blood drop"
-          >
-            <path d="M12 2.5C12 2.5 4.5 11.1 4.5 16.1C4.5 20.2 7.9 23 12 23C16.1 23 19.5 20.2 19.5 16.1C19.5 11.1 12 2.5 12 2.5Z" />
-          </svg>
-
-          <span className="transition-colors duration-200 group-hover:text-[#BF092F] group-active:text-[#BF092F] dark:group-hover:text-[#B94755] dark:group-active:text-[#B94755]">
-            nor
-          </span>
-        </Link>
+        <NavLogo />
 
         {/* Desktop and Tablet Navigation */}
         <nav className="hidden items-center gap-3 md:flex lg:gap-6 xl:gap-8">
@@ -202,13 +218,23 @@ export default function Navbar() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Button
-              onClick={() => router.push("/register")}
-              className={joinButtonClass}
-            >
-              Join as Donor
-              <ArrowRight className="ml-2 h-4 w-4 text-[#F7F8F4] transition-transform duration-300 group-hover:translate-x-1" />
-            </Button>
+            <>
+              <Button
+                variant="outline"
+                onClick={() => router.push("/login")}
+                className={loginButtonClass}
+              >
+                Login
+              </Button>
+
+              <Button
+                onClick={() => router.push("/register")}
+                className={joinButtonClass}
+              >
+                Join as Donor
+                <ArrowRight className="ml-2 h-4 w-4 text-[#F7F8F4] transition-transform duration-300 group-hover:translate-x-1" />
+              </Button>
+            </>
           )}
         </div>
 
@@ -248,28 +274,7 @@ export default function Navbar() {
             >
               <div className="mt-10 flex flex-col gap-7">
                 {/* Mobile Logo */}
-                <Link
-                  href="/"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="group flex items-center text-2xl font-extrabold tracking-tight text-foreground"
-                >
-                  <span className="transition-colors duration-200 group-hover:text-[#BF092F] group-active:text-[#BF092F] dark:group-hover:text-[#B94755] dark:group-active:text-[#B94755]">
-                    NextD
-                  </span>
-
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="#BF092F"
-                    className="h-[1em] w-[0.88em] translate-y-[0.08em] transition-transform duration-300 group-hover:-translate-y-0.5"
-                    aria-label="Blood drop"
-                  >
-                    <path d="M12 2.5C12 2.5 4.5 11.1 4.5 16.1C4.5 20.2 7.9 23 12 23C16.1 23 19.5 20.2 19.5 16.1C19.5 11.1 12 2.5 12 2.5Z" />
-                  </svg>
-
-                  <span className="transition-colors duration-200 group-hover:text-[#BF092F] group-active:text-[#BF092F] dark:group-hover:text-[#B94755] dark:group-active:text-[#B94755]">
-                    nor
-                  </span>
-                </Link>
+                <NavLogo onClick={() => setMobileMenuOpen(false)} />
 
                 {/* Mobile Navigation */}
                 <nav className="flex flex-col gap-5">
@@ -324,16 +329,29 @@ export default function Navbar() {
                       </button>
                     </div>
                   ) : (
-                    <Button
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        router.push("/register");
-                      }}
-                      className={`${joinButtonClass} w-full`}
-                    >
-                      Join as Donor
-                      <ArrowRight className="ml-2 h-4 w-4 text-[#F7F8F4] transition-transform duration-300 group-hover:translate-x-1" />
-                    </Button>
+                    <div className="flex flex-col gap-3">
+                      <Button
+                        variant="outline"
+                        onClick={() => {
+                          setMobileMenuOpen(false);
+                          router.push("/login");
+                        }}
+                        className={`${loginButtonClass} w-full`}
+                      >
+                        Login
+                      </Button>
+
+                      <Button
+                        onClick={() => {
+                          setMobileMenuOpen(false);
+                          router.push("/register");
+                        }}
+                        className={`${joinButtonClass} w-full`}
+                      >
+                        Join as Donor
+                        <ArrowRight className="ml-2 h-4 w-4 text-[#F7F8F4] transition-transform duration-300 group-hover:translate-x-1" />
+                      </Button>
+                    </div>
                   )}
                 </div>
               </div>

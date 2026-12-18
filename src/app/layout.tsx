@@ -2,7 +2,9 @@
 import type { Metadata } from "next";
 import { Manrope, Inter } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/shared/Navbar";
+import ConditionalNavbar from "@/components/shared/ConditionalNavbar";
+import BackToTop from "@/components/shared/BackToTop";
+
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -26,8 +28,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${manrope.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Navbar />
+        <ConditionalNavbar/>
         {children}
+        <BackToTop/>
       </body>
     </html>
   );
