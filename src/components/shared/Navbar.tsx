@@ -37,9 +37,7 @@ const afterLoginLinks = [
 const logoTextClass =
   "transition-colors duration-200 group-hover:text-[#BF092F] group-active:text-[#BF092F] dark:group-hover:text-[#B94755] dark:group-active:text-[#B94755]";
 
-/* Shared logo for desktop header and mobile menu.
-   The SVG viewBox is cropped to the drop itself, so there is no hidden
-   empty space around it, and the drop sits on the text baseline. */
+/* Shared logo for desktop header and mobile menu */
 function NavLogo({ onClick }: { onClick?: () => void }) {
   return (
     <Link
@@ -346,10 +344,10 @@ export default function Navbar() {
                           setMobileMenuOpen(false);
                           router.push("/register");
                         }}
-                        className={`${joinButtonClass} w-full`}
+                        className={`${joinButtonClass} relative h-12 w-full justify-center`}
                       >
                         Join as Donor
-                        <ArrowRight className="ml-2 h-4 w-4 text-[#F7F8F4] transition-transform duration-300 group-hover:translate-x-1" />
+                        <ArrowRight className="absolute right-5 h-4 w-4 text-[#F7F8F4] transition-transform duration-300 group-hover:translate-x-1" />
                       </Button>
                     </div>
                   )}

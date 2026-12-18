@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -77,10 +76,9 @@ function HeroTitle({ className = "" }: { className?: string }) {
     <h1
       className={`font-[family-name:var(--font-manrope)] font-extrabold leading-[1.12] tracking-tight ${className}`}
     >
-      Every Drop
+      Your Kindness.
       <br />
-      Carries{" "}
-      <span className="text-[#B94755]">Hope.</span>
+      Saves <span className="text-[#B94755]">Lives.</span>
     </h1>
   );
 }
@@ -224,7 +222,8 @@ export default function LoginForm() {
             className="mb-5 space-y-3 pt-2 text-center text-white sm:-mx-12 sm:mb-7 sm:space-y-3 sm:pt-0 md:-mx-24 md:mb-10 md:space-y-5 lg:hidden"
           >
             <TrustBadge />
-            <HeroTitle className="whitespace-nowrap text-3xl sm:text-4xl md:text-7xl" />
+
+            <HeroTitle className="text-3xl sm:text-5xl md:text-6xl" />
           </motion.div>
 
           {/* Login Card */}
@@ -361,7 +360,7 @@ export default function LoginForm() {
                 disabled={isLoading}
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.985 }}
-                className="group flex h-9 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#B94755]/60 bg-[#132440] px-5 text-sm font-semibold text-white shadow-md shadow-[#132440]/20 transition-all duration-300 hover:bg-[#B94755] disabled:cursor-not-allowed disabled:opacity-70 sm:h-11 md:h-14 md:text-lg lg:h-11 lg:text-sm"
+                className="group flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#B94755]/60 bg-[#132440] px-5 text-sm font-semibold text-white shadow-md shadow-[#132440]/20 transition-all duration-300 hover:bg-[#B94755] disabled:cursor-not-allowed disabled:opacity-70 sm:h-11 md:h-14 md:text-lg lg:h-11 lg:text-sm"
               >
                 {isLoading ? (
                   <>
@@ -392,14 +391,14 @@ export default function LoginForm() {
               onClick={handleGoogleLogin}
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.985 }}
-              className="flex h-9 w-full cursor-pointer items-center justify-center gap-3 rounded-full border border-[#132440]/15 bg-white px-5 text-sm font-semibold text-[#132440] shadow-sm transition-all duration-300 hover:border-[#3B9797] hover:shadow-md sm:h-11 md:h-14 md:text-lg lg:h-11 lg:text-sm dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-[#3B9797] dark:hover:bg-white/10"
+              className="flex h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-full border border-[#132440]/15 bg-white px-5 text-sm font-semibold text-[#132440] shadow-sm transition-all duration-300 hover:border-[#3B9797] hover:shadow-md sm:h-11 md:h-14 md:text-lg lg:h-11 lg:text-sm dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-[#3B9797] dark:hover:bg-white/10"
             >
               <GoogleIcon className="h-5 w-5 shrink-0" />
               Continue with Google
             </motion.button>
 
             {/* Register Link */}
-            <p className="mt-3 text-center text-[11px] text-[#132440]/70 sm:mt-5 sm:text-sm md:text-lg lg:text-sm dark:text-white/70">
+            <p className="mt-3 text-center text-[14px] text-[#132440]/70 sm:mt-5 sm:text-sm md:text-lg lg:text-sm dark:text-white/70">
               Don&apos;t have an account?{" "}
               <Link
                 href="/register"
