@@ -88,7 +88,7 @@ function HeroTitle({ className = "" }: { className?: string }) {
 /* Trust badge */
 function TrustBadge() {
   return (
-    <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-medium text-white/90 backdrop-blur-md">
+    <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-medium text-white/90 backdrop-blur-md md:px-5 md:py-2.5 md:text-sm">
       <ShieldCheck className="h-4 w-4 text-[#3B9797]" />
       Trusted Blood Donation Network
     </div>
@@ -143,11 +143,10 @@ export default function LoginForm() {
   };
 
   const inputClass =
-    "h-11 w-full rounded-xl border border-[#132440]/15 bg-white/80 text-base text-[#132440] outline-none transition-all duration-200 placeholder:text-[#132440]/35 hover:border-[#132440]/30 focus:border-[#3B9797] focus:bg-white focus:shadow-[0_0_0_4px_rgba(59,151,151,0.15)] sm:text-sm md:h-12 md:text-base lg:h-11 lg:text-sm dark:border-white/15 dark:bg-white/5 dark:text-white dark:placeholder:text-white/30 dark:focus:bg-white/10";
+    "h-9 w-full rounded-xl border border-[#132440]/15 bg-white/80 text-[13px] text-[#132440] outline-none transition-all duration-200 placeholder:text-[#132440]/35 hover:border-[#132440]/30 focus:border-[#3B9797] focus:bg-white focus:shadow-[0_0_0_4px_rgba(59,151,151,0.15)] sm:h-11 sm:text-sm md:h-14 md:text-lg lg:h-11 lg:text-sm dark:border-white/15 dark:bg-white/5 dark:text-white dark:placeholder:text-white/30 dark:focus:bg-white/10";
 
   return (
-    <main className="relative flex min-h-svh items-start justify-center overflow-hidden bg-[#132440] px-4 pb-12 pt-20 sm:px-6 sm:pb-14 sm:pt-24 md:pt-28 lg:items-center lg:px-8 lg:py-12">
-
+    <main className="relative flex min-h-svh items-start justify-center overflow-hidden bg-[#132440] px-4 pb-10 pt-20 sm:px-6 sm:pb-12 sm:pt-24 md:pt-28 lg:items-center lg:px-8 lg:py-12">
       {/* Background Image */}
       <Image
         src="/login-background.png"
@@ -193,7 +192,6 @@ export default function LoginForm() {
 
       {/* Main Container */}
       <div className="relative z-10 mx-auto grid w-full max-w-5xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_32rem] lg:gap-12 xl:gap-16">
-
         {/* Left Hero Content (Desktop) */}
         <motion.div
           initial={{ opacity: 0, x: -25 }}
@@ -217,17 +215,16 @@ export default function LoginForm() {
         </motion.div>
 
         {/* Right Column: Hero + Login Card */}
-        <div className="mx-auto w-full max-w-md md:max-w-xl lg:max-w-none">
-
+        <div className="mx-auto w-full max-w-md sm:max-w-lg md:max-w-2xl lg:max-w-none">
           {/* Compact Hero (Mobile & Tablet) */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="mb-6 space-y-3 text-center text-white sm:-mx-12 sm:mb-8 sm:space-y-4 md:-mx-24 lg:hidden"
+            className="mb-5 space-y-3 pt-2 text-center text-white sm:-mx-12 sm:mb-7 sm:space-y-3 sm:pt-0 md:-mx-24 md:mb-10 md:space-y-5 lg:hidden"
           >
             <TrustBadge />
-            <HeroTitle className="whitespace-nowrap text-5xl sm:text-6xl md:text-7xl" />
+            <HeroTitle className="whitespace-nowrap text-3xl sm:text-4xl md:text-7xl" />
           </motion.div>
 
           {/* Login Card */}
@@ -235,30 +232,30 @@ export default function LoginForm() {
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.15 }}
-            className="relative w-full rounded-3xl border border-white/60 bg-white/90 p-6 shadow-[0_30px_70px_-20px_rgba(10,25,60,0.55)] backdrop-blur-2xl sm:p-8 md:p-10 lg:p-9 dark:border-white/15 dark:bg-[#132440]/90"
+            className="relative w-full rounded-2xl border border-white/60 bg-white/90 p-4 shadow-[0_30px_70px_-20px_rgba(10,25,60,0.55)] backdrop-blur-2xl sm:rounded-3xl sm:p-6 md:p-11 lg:p-9 dark:border-white/15 dark:bg-[#132440]/90"
           >
             {/* Top Accent Line */}
             <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#3B9797] to-transparent" />
 
             {/* Heading */}
-            <div className="mb-6 sm:mb-7 md:mb-8 lg:mb-7">
+            <div className="mb-4 sm:mb-6 md:mb-9 lg:mb-7">
               <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[#3B9797] md:text-sm lg:text-xs">
                 Secure Login
               </p>
 
-              <h2 className="font-[family-name:var(--font-manrope)] text-3xl font-extrabold tracking-tight text-[#132440] sm:text-4xl md:text-5xl lg:text-4xl dark:text-white">
+              <h2 className="font-[family-name:var(--font-manrope)] text-xl font-extrabold tracking-tight text-[#132440] sm:text-3xl md:text-5xl lg:text-4xl dark:text-white">
                 Welcome Back
               </h2>
 
               <Link
                 href="/"
                 aria-label="NextDonor home"
-                className="group mt-1 inline-flex text-2xl text-[#132440] sm:text-3xl md:text-4xl lg:text-3xl dark:text-white"
+                className="group mt-1 inline-flex text-lg text-[#132440] sm:text-2xl md:text-4xl lg:text-3xl dark:text-white"
               >
                 <BrandMark />
               </Link>
 
-              <p className="mt-2 text-sm leading-6 text-[#16476A]/75 md:mt-3 md:text-base md:leading-7 lg:mt-2 lg:text-sm lg:leading-6 dark:text-white/65">
+              <p className="mt-1.5 text-xs leading-[1.35rem] text-[#16476A]/75 md:mt-3 md:text-lg md:leading-8 lg:mt-2 lg:text-sm lg:leading-6 dark:text-white/65">
                 Sign in to continue your journey of saving lives.
               </p>
             </div>
@@ -266,13 +263,13 @@ export default function LoginForm() {
             {/* Login Form */}
             <form
               onSubmit={handleSubmit}
-              className="space-y-4 md:space-y-5 lg:space-y-4"
+              className="space-y-2.5 sm:space-y-4 md:space-y-6 lg:space-y-4"
             >
               {/* Email */}
-              <div className="space-y-2">
+              <div className="space-y-1 sm:space-y-2 md:space-y-2.5">
                 <label
                   htmlFor="email"
-                  className="text-sm font-semibold text-[#132440] md:text-base lg:text-sm dark:text-white/90"
+                  className="text-xs font-semibold text-[#132440] md:text-lg lg:text-sm dark:text-white/90"
                 >
                   Email Address
                 </label>
@@ -295,10 +292,10 @@ export default function LoginForm() {
               </div>
 
               {/* Password */}
-              <div className="space-y-2">
+              <div className="space-y-1 sm:space-y-2 md:space-y-2.5">
                 <label
                   htmlFor="password"
-                  className="text-sm font-semibold text-[#132440] md:text-base lg:text-sm dark:text-white/90"
+                  className="text-xs font-semibold text-[#132440] md:text-lg lg:text-sm dark:text-white/90"
                 >
                   Password
                 </label>
@@ -345,14 +342,14 @@ export default function LoginForm() {
                     className="h-4 w-4 cursor-pointer rounded accent-[#3B9797]"
                   />
 
-                  <span className="text-sm text-[#132440]/75 dark:text-white/70">
+                  <span className="text-xs text-[#132440]/75 sm:text-sm dark:text-white/70">
                     Remember me
                   </span>
                 </label>
 
                 <Link
                   href="/forgot-password"
-                  className="text-sm font-semibold text-[#3B9797] transition-colors hover:text-[#16476A] hover:underline hover:underline-offset-4 dark:hover:text-white"
+                  className="text-xs font-semibold text-[#3B9797] transition-colors hover:text-[#16476A] hover:underline hover:underline-offset-4 sm:text-sm dark:hover:text-white"
                 >
                   Forgot password?
                 </Link>
@@ -364,7 +361,7 @@ export default function LoginForm() {
                 disabled={isLoading}
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.985 }}
-                className="group flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#B94755]/60 bg-[#132440] px-5 text-sm font-semibold text-white shadow-md shadow-[#132440]/20 transition-all duration-300 hover:bg-[#B94755] disabled:cursor-not-allowed disabled:opacity-70 md:h-12 md:text-base lg:h-11 lg:text-sm"
+                className="group flex h-9 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#B94755]/60 bg-[#132440] px-5 text-sm font-semibold text-white shadow-md shadow-[#132440]/20 transition-all duration-300 hover:bg-[#B94755] disabled:cursor-not-allowed disabled:opacity-70 sm:h-11 md:h-14 md:text-lg lg:h-11 lg:text-sm"
               >
                 {isLoading ? (
                   <>
@@ -381,7 +378,7 @@ export default function LoginForm() {
             </form>
 
             {/* Divider */}
-            <div className="my-5 flex items-center gap-3 md:my-6 lg:my-5">
+            <div className="my-3 flex items-center gap-3 sm:my-5 md:my-7 lg:my-5">
               <span className="h-px flex-1 bg-[#132440]/10 dark:bg-white/10" />
               <span className="text-xs font-medium uppercase tracking-wider text-[#132440]/50 md:text-sm lg:text-xs dark:text-white/50">
                 or
@@ -395,14 +392,14 @@ export default function LoginForm() {
               onClick={handleGoogleLogin}
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.985 }}
-              className="flex h-11 w-full cursor-pointer items-center justify-center gap-3 rounded-full border border-[#132440]/15 bg-white px-5 text-sm font-semibold text-[#132440] shadow-sm transition-all duration-300 hover:border-[#3B9797] hover:shadow-md md:h-12 md:text-base lg:h-11 lg:text-sm dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-[#3B9797] dark:hover:bg-white/10"
+              className="flex h-9 w-full cursor-pointer items-center justify-center gap-3 rounded-full border border-[#132440]/15 bg-white px-5 text-sm font-semibold text-[#132440] shadow-sm transition-all duration-300 hover:border-[#3B9797] hover:shadow-md sm:h-11 md:h-14 md:text-lg lg:h-11 lg:text-sm dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-[#3B9797] dark:hover:bg-white/10"
             >
               <GoogleIcon className="h-5 w-5 shrink-0" />
               Continue with Google
             </motion.button>
 
             {/* Register Link */}
-            <p className="mt-5 text-center text-sm text-[#132440]/70 md:text-base lg:text-sm dark:text-white/70">
+            <p className="mt-3 text-center text-[11px] text-[#132440]/70 sm:mt-5 sm:text-sm md:text-lg lg:text-sm dark:text-white/70">
               Don&apos;t have an account?{" "}
               <Link
                 href="/register"
@@ -413,8 +410,8 @@ export default function LoginForm() {
             </p>
 
             {/* Trust Message */}
-            <div className="mt-5 border-t border-[#132440]/10 pt-4 text-center dark:border-white/10">
-              <p className="flex items-center justify-center gap-1.5 text-xs font-medium text-[#132440]/60 md:text-sm lg:text-xs dark:text-white/60">
+            <div className="mt-3 border-t border-[#132440]/10 pt-2.5 text-center sm:mt-5 sm:pt-4 dark:border-white/10">
+              <p className="flex items-center justify-center gap-1.5 text-[10px] font-medium text-[#132440]/60 sm:text-xs md:text-base lg:text-xs dark:text-white/60">
                 <Lock className="h-3 w-3 shrink-0 text-[#3B9797]" />
                 Your safety and privacy are our priority.
               </p>
