@@ -4,6 +4,7 @@ import { Manrope, Inter } from "next/font/google";
 import "./globals.css";
 import ConditionalNavbar from "@/components/shared/ConditionalNavbar";
 import BackToTop from "@/components/shared/BackToTop";
+import { Toaster } from "react-hot-toast";
 
 
 const manrope = Manrope({
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <ConditionalNavbar/>
         {children}
+        <Toaster/>
         <BackToTop/>
       </body>
     </html>

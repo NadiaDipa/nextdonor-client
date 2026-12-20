@@ -5,19 +5,17 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowRight, Moon, Sun, Menu } from "lucide-react";
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import toast from "react-hot-toast";
+import { authClient } from "@/lib/auth-client";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const beforeLoginLinks = [
   { name: "Donation Requests", href: "/donation-requests" },
@@ -66,7 +64,10 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
 
-  const [isLoggedIn] = useState(false);
+  // Read the current session (updates automatically)
+  const { data: session, isPending } = authClient.useSession();
+  const isLoggedIn = !!session;
+
   const [isDark, setIsDark] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -87,7 +88,7 @@ export default function Navbar() {
       document.documentElement.classList.remove("dark");
     } else {
       const prefersDark = window.matchMedia(
-        "(prefers-color-scheme: dark)"
+        "(prefers-color-scheme: dark)",
       ).matches;
 
       setIsDark(prefersDark);
@@ -127,8 +128,17 @@ export default function Navbar() {
       : "border-[#16476A]/30 bg-transparent text-foreground hover:border-[#BF092F] hover:bg-[#BF092F] hover:text-white dark:border-white/25 dark:hover:border-[#B94755] dark:hover:bg-[#B94755] dark:hover:text-white"
   }`;
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    const { error } = await authClient.signOut();
+
+    if (error) {
+      toast.error(error.message ?? "Logout failed");
+      return;
+    }
+
+    toast.success("Logged out");
     router.push("/login");
+    router.refresh();
   };
 
   return (
@@ -189,14 +199,21 @@ export default function Navbar() {
             )}
           </Button>
 
-          {isLoggedIn ? (
+          {isPending ? (
+            // Placeholder while the session loads (prevents flicker)
+            <div className="h-9 w-9 lg:h-10 lg:w-10" />
+          ) : isLoggedIn ? (
             <DropdownMenu>
               <DropdownMenuTrigger
                 render={
                   <button className="rounded-full outline-none ring-offset-background transition-opacity hover:opacity-80">
                     <Avatar className="h-9 w-9 border border-foreground/10 lg:h-10 lg:w-10">
+                      <AvatarImage
+                        src={session?.user.image ?? undefined}
+                        alt={session?.user.name ?? "User"}
+                      />
                       <AvatarFallback className="bg-[#16476A] font-semibold text-white">
-                        ND
+                        {session?.user.name?.charAt(0).toUpperCase() ?? "ND"}
                       </AvatarFallback>
                     </Avatar>
                   </button>
@@ -204,9 +221,7 @@ export default function Navbar() {
               />
 
               <DropdownMenuContent align="end" className="w-44">
-                <DropdownMenuItem
-                  onClick={() => router.push("/dashboard")}
-                >
+                <DropdownMenuItem onClick={() => router.push("/dashboard")}>
                   Dashboard
                 </DropdownMenuItem>
 
@@ -306,7 +321,10 @@ export default function Navbar() {
                 </nav>
 
                 <div className="border-t border-foreground/10 pt-6">
-                  {isLoggedIn ? (
+                  {isPending ? (
+                    // Placeholder while the session loads
+                    <div className="h-12" />
+                  ) : isLoggedIn ? (
                     <div className="flex flex-col gap-5">
                       <Link
                         href="/dashboard"

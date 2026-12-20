@@ -1,16 +1,60 @@
 import { betterAuth } from "better-auth";
+import { createAuthMiddleware, APIError } from "better-auth/api";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 
-const client = new MongoClient("mongodb://localhost:27017/database");
-const db = client.db();
+const uri = process.env.MongoDB_URI;
+if (!uri) throw new Error("MongoDB_URI is not set");
+
+const client = new MongoClient(uri);
+const db = client.db("next-donor");
+
+const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+const ALLOWED_ROLES = ["donor", "volunteer"];
+
+const fail = (message: string) => {
+  throw new APIError("BAD_REQUEST", { message });
+};
 
 export const auth = betterAuth({
-  database: mongodbAdapter(db, {
-    client,
-  }),
+  database: mongodbAdapter(db, { client }),
 
+  // email and password
   emailAndPassword: {
     enabled: true,
+    minPasswordLength: 8,
+    maxPasswordLength: 128,
+  },
+
+
+  // additional fields
+  user: {
+    additionalFields: {
+      bloodGroup: { type: "string", required: true },
+      district: { type: "string", required: true },
+      upazila: { type: "string", required: true },
+      role: { type: "string", required: true, defaultValue: "donor" },
+    },
+  },
+
+  hooks: {
+    before: createAuthMiddleware(async (ctx) => {
+      if (ctx.path !== "/sign-up/email") return;
+
+      const { password, role, bloodGroup, district, upazila } =
+        (ctx.body ?? {}) as Record<string, string>;
+
+      if (!ALLOWED_ROLES.includes(role)) fail("Invalid role.");
+      if (!BLOOD_GROUPS.includes(bloodGroup)) fail("Invalid blood group.");
+      if (!district || !upazila) fail("District and upazila are required.");
+
+      if (
+        !/[A-Z]/.test(password) ||
+        !/[a-z]/.test(password) ||
+        !/[0-9]/.test(password)
+      ) {
+        fail("Password must include uppercase, lowercase and a number.");
+      }
+    }),
   },
 });

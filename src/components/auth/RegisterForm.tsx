@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { authClient } from "@/lib/auth-client";
+import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -116,6 +119,9 @@ export default function RegisterForm() {
   const [locationLoading, setLocationLoading] = useState(true);
   const [locationError, setLocationError] = useState("");
 
+  const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
+
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error" | "">("");
 
@@ -123,7 +129,7 @@ export default function RegisterForm() {
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
     const prefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)"
+      "(prefers-color-scheme: dark)",
     ).matches;
 
     const shouldUseDark = savedTheme ? savedTheme === "dark" : prefersDark;
@@ -149,12 +155,8 @@ export default function RegisterForm() {
         setLocationError("");
 
         const [districtResponse, upazilaResponse] = await Promise.all([
-          fetch(
-            "/data/districts.json"
-          ),
-          fetch(
-            "/data/upazilas.json"
-          ),
+          fetch("/data/districts.json"),
+          fetch("/data/upazilas.json"),
         ]);
 
         if (!districtResponse.ok || !upazilaResponse.ok) {
@@ -167,14 +169,14 @@ export default function RegisterForm() {
         const districtTable = Array.isArray(districtJson)
           ? districtJson.find(
               (item: { type?: string; name?: string; data?: unknown }) =>
-                item.type === "table" && item.name === "districts"
+                item.type === "table" && item.name === "districts",
             )
           : null;
 
         const upazilaTable = Array.isArray(upazilaJson)
           ? upazilaJson.find(
               (item: { type?: string; name?: string; data?: unknown }) =>
-                item.type === "table" && item.name === "upazilas"
+                item.type === "table" && item.name === "upazilas",
             )
           : null;
 
@@ -193,7 +195,7 @@ export default function RegisterForm() {
         setUpazilas(upazilaData);
       } catch {
         setLocationError(
-          "Could not load location data. Please refresh the page and try again."
+          "Could not load location data. Please refresh the page and try again.",
         );
       } finally {
         setLocationLoading(false);
@@ -218,7 +220,7 @@ export default function RegisterForm() {
 
   /* Filter Upazilas by selected District */
   const filteredUpazilas = upazilas.filter(
-    (item) => Number(item.district_id) === Number(district)
+    (item) => Number(item.district_id) === Number(district),
   );
 
   const handleAvatarChange = (file: File | undefined) => {
@@ -246,14 +248,23 @@ export default function RegisterForm() {
   };
 
   /* Form validation */
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
 
     setMessage("");
     setMessageType("");
 
     if (!name.trim()) {
       setMessage("Please enter your full name.");
+      setMessageType("error");
+      return;
+    }
+    if (!email.trim()) {
+      setMessage("Please enter your email address.");
       setMessageType("error");
       return;
     }
@@ -283,7 +294,25 @@ export default function RegisterForm() {
     }
 
     if (password.length < 8) {
-      setMessage("Password must contain at least 8 characters.");
+      setMessage("Password must be at least 8 characters long.");
+      setMessageType("error");
+      return;
+    }
+
+    if (!/[A-Z]/.test(password)) {
+      setMessage("Password must contain at least one uppercase letter.");
+      setMessageType("error");
+      return;
+    }
+
+    if (!/[a-z]/.test(password)) {
+      setMessage("Password must contain at least one lowercase letter.");
+      setMessageType("error");
+      return;
+    }
+
+    if (!/[0-9]/.test(password)) {
+      setMessage("Password must contain at least one number.");
       setMessageType("error");
       return;
     }
@@ -294,11 +323,49 @@ export default function RegisterForm() {
       return;
     }
 
-    // Frontend validation only. Backend is not connected yet.
-    setMessage(
-      "All fields are valid! Account creation will work after backend integration."
-    );
-    setMessageType("success");
+    try {
+      setIsLoading(true);
+
+      // 1. Create the account (the server validates again)
+      const { error } = await authClient.signUp.email({
+        email: (data.email as string).trim().toLowerCase(),
+        password: data.password as string,
+        name: (data.name as string).trim(),
+        bloodGroup,
+        district,
+        upazila,
+        role,
+      });
+
+      if (error) {
+        toast.error(error.message ?? "Registration failed");
+        return;
+      }
+
+      // 2. Upload the avatar (the user is logged in now)
+      const uploadData = new FormData();
+      uploadData.append("image", avatar);
+
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        body: uploadData,
+      });
+
+      // 3. Save the image URL to the user's profile
+      if (res.ok) {
+        const { imageUrl } = await res.json();
+        await authClient.updateUser({ image: imageUrl });
+        toast.success("Registration successful!");
+      } else {
+        toast.error("Account created, but photo upload failed.");
+      }
+
+      router.push("/dashboard");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Something went wrong");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -345,7 +412,9 @@ export default function RegisterForm() {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              aria-label={
+                isDark ? "Switch to light mode" : "Switch to dark mode"
+              }
               title={isDark ? "Switch to light mode" : "Switch to dark mode"}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-[#B94755] bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:bg-[#B94755]"
             >
@@ -417,8 +486,8 @@ export default function RegisterForm() {
                 </h1>
 
                 <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-white/85 sm:text-base md:mt-5 md:max-w-xl md:text-lg md:leading-8">
-                  A small act of kindness can make a big difference. Create
-                  your account and help connect people with the gift of life.
+                  A small act of kindness can make a big difference. Create your
+                  account and help connect people with the gift of life.
                 </p>
               </div>
 
@@ -443,7 +512,11 @@ export default function RegisterForm() {
                     </p>
                   </div>
 
-                  <form onSubmit={handleSubmit} className="space-y-4 lg:space-y-3">
+                  <form
+                    onSubmit={handleSubmit}
+                    noValidate
+                    className="space-y-4 lg:space-y-3"
+                  >
                     {/* Name and Email */}
                     <div className="grid gap-4 sm:grid-cols-2">
                       {/* Name */}
@@ -780,10 +853,7 @@ export default function RegisterForm() {
 
                       {/* Confirm Password */}
                       <div>
-                        <label
-                          htmlFor="confirmPassword"
-                          className={labelClass}
-                        >
+                        <label htmlFor="confirmPassword" className={labelClass}>
                           Confirm Password
                         </label>
 
@@ -844,9 +914,10 @@ export default function RegisterForm() {
                     {/* Submit Button */}
                     <button
                       type="submit"
-                      className="group flex w-full items-center justify-center gap-2 rounded-xl bg-[#132440] px-5 py-3.5 lg:py-3 text-sm font-bold text-white shadow-md shadow-[#132440]/20 transition hover:bg-[#B94755] focus:outline-none focus:ring-2 focus:ring-[#3B9797] focus:ring-offset-2"
+                      disabled={isLoading}
+                      className="group flex w-full items-center justify-center gap-2 rounded-xl bg-[#132440] px-5 py-3.5 lg:py-3 text-sm font-bold text-white shadow-md shadow-[#132440]/20 transition hover:bg-[#B94755] focus:outline-none focus:ring-2 focus:ring-[#3B9797] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                      Create Account
+                      {isLoading ? "Creating..." : "Create Account"}
                       <ArrowRight
                         size={18}
                         className="transition-transform group-hover:translate-x-1"

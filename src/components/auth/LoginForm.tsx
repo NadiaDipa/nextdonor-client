@@ -16,6 +16,9 @@ import {
   Sun,
   Moon,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
+import { authClient } from "@/lib/auth-client";
 
 const logoTextClass =
   "text-white transition-colors duration-200 group-hover:text-[#BF092F] group-focus-visible:text-[#BF092F] group-active:text-[#BF092F] dark:group-hover:text-[#B94755] dark:group-focus-visible:text-[#B94755] dark:group-active:text-[#B94755]";
@@ -96,12 +99,14 @@ export default function LoginForm() {
   const [rememberMe, setRememberMe] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isDark, setIsDark] = useState(false);
+  const router = useRouter();
+  const [message, setMessage] = useState("");
 
   /* Initialize theme from localStorage */
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
     const prefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)"
+      "(prefers-color-scheme: dark)",
     ).matches;
 
     const shouldUseDark = savedTheme ? savedTheme === "dark" : prefersDark;
@@ -121,12 +126,40 @@ export default function LoginForm() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsLoading(true);
+    setMessage("");
 
-    // UI only. Authentication will be integrated later.
-    console.log("Login submitted:", { email, rememberMe });
+    // Client-side validation (quick feedback only)
+    if (!email.trim()) {
+      setMessage("Please enter your email address.");
+      return;
+    }
+    if (!password) {
+      setMessage("Please enter your password.");
+      return;
+    }
 
-    setTimeout(() => setIsLoading(false), 1200);
+    try {
+      setIsLoading(true);
+
+      // The server checks the email and password
+      const { error } = await authClient.signIn.email({
+        email: email.trim().toLowerCase(),
+        password,
+        rememberMe,
+      });
+
+      if (error) {
+        toast.error(error.message ?? "Login failed");
+        return;
+      }
+
+      toast.success("Login successful!");
+      router.push("/dashboard");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Something went wrong");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleGoogleLogin = () => {
@@ -184,7 +217,9 @@ export default function LoginForm() {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              aria-label={
+                isDark ? "Switch to light mode" : "Switch to dark mode"
+              }
               title={isDark ? "Switch to light mode" : "Switch to dark mode"}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-[#B94755] bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:bg-[#B94755]"
             >
@@ -265,6 +300,7 @@ export default function LoginForm() {
                 {/* Login Form */}
                 <form
                   onSubmit={handleSubmit}
+                  noValidate
                   className="space-y-2.5 sm:space-y-4 md:space-y-6 lg:space-y-4"
                 >
                   {/* Email */}
@@ -333,6 +369,15 @@ export default function LoginForm() {
                       </button>
                     </div>
                   </div>
+
+                  {message && (
+                    <div
+                      role="status"
+                      className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+                    >
+                      {message}
+                    </div>
+                  )}
 
                   {/* Remember Me + Forgot Password */}
                   <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
