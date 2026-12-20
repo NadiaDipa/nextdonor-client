@@ -16,7 +16,7 @@ export default async function DashboardPage() {
       <h1 className="text-2xl font-bold">Welcome, {session.user.name}</h1>
       <p>Email: {session.user.email}</p>
       <p>Role: {session.user.role}</p>
-      <p>Blood group: {session.user.bloodGroup}</p>
+      <p>Blood group: {session.user.bloodGroup || "Not added yet"}</p>
     </main>
   );
 }

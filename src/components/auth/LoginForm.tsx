@@ -162,9 +162,15 @@ export default function LoginForm() {
     }
   };
 
-  const handleGoogleLogin = () => {
-    // UI only. Google OAuth will be integrated later.
-    console.log("Google sign-in clicked");
+  const handleGoogleLogin = async () => {
+    const { error } = await authClient.signIn.social({
+      provider: "google",
+      callbackURL: "/dashboard",
+    });
+
+    if (error) {
+      toast.error(error.message ?? "Google sign-in failed");
+    }
   };
 
   const inputClass =

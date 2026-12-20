@@ -6,6 +6,14 @@ import { mongodbAdapter } from "@better-auth/mongo-adapter";
 const uri = process.env.MongoDB_URI;
 if (!uri) throw new Error("MongoDB_URI is not set");
 
+//google-login
+const googleClientId = process.env.GOOGLE_CLIENT_ID;
+const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
+
+if (!googleClientId || !googleClientSecret) {
+  throw new Error("Google OAuth credentials are not set");
+}
+
 const client = new MongoClient(uri);
 const db = client.db("next-donor");
 
@@ -26,13 +34,20 @@ export const auth = betterAuth({
     maxPasswordLength: 128,
   },
 
+  // google-login
+  socialProviders: {
+    google: {
+      clientId: googleClientId,
+      clientSecret: googleClientSecret,
+    },
+  },
 
   // additional fields
   user: {
     additionalFields: {
-      bloodGroup: { type: "string", required: true },
-      district: { type: "string", required: true },
-      upazila: { type: "string", required: true },
+      bloodGroup: { type: "string", required: false },
+      district: { type: "string", required: false},
+      upazila: { type: "string", required: false },
       role: { type: "string", required: true, defaultValue: "donor" },
     },
   },
@@ -41,8 +56,8 @@ export const auth = betterAuth({
     before: createAuthMiddleware(async (ctx) => {
       if (ctx.path !== "/sign-up/email") return;
 
-      const { password, role, bloodGroup, district, upazila } =
-        (ctx.body ?? {}) as Record<string, string>;
+      const { password, role, bloodGroup, district, upazila } = (ctx.body ??
+        {}) as Record<string, string>;
 
       if (!ALLOWED_ROLES.includes(role)) fail("Invalid role.");
       if (!BLOOD_GROUPS.includes(bloodGroup)) fail("Invalid blood group.");
